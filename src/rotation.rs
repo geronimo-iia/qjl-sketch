@@ -10,7 +10,7 @@ use rand::SeedableRng;
 use rand_chacha::ChaCha20Rng;
 use rand_distr::{Distribution, StandardNormal};
 
-use crate::error::{validate_finite, QjlError, Result};
+use crate::error::{QjlError, Result, validate_finite};
 
 /// A d×d random orthogonal rotation matrix.
 ///

@@ -1,6 +1,6 @@
 #![cfg(feature = "gpu")]
 
-use criterion::{criterion_group, criterion_main, BenchmarkId, Criterion};
+use criterion::{BenchmarkId, Criterion, criterion_group, criterion_main};
 use qjl_sketch::store::config::KeysConfig;
 use qjl_sketch::store::key_store::KeyStore;
 use rand::SeedableRng;

@@ -14,43 +14,89 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.100.1"
+          components: rustfmt
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+  clippy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.100.1"
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Clippy (default features)
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Clippy (gpu feature)
+        run: cargo clippy --features gpu --all-targets -- -D warnings
+      - name: Clippy (all features)
+        run: cargo clippy --all-features --all-targets -- -D warnings
+      - name: Rustdoc
+        env:
+          RUSTDOCFLAGS: "-D warnings"
+        run: cargo doc --no-deps --all-features
+
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: "1.95"
-          components: rustfmt, clippy
-
+          toolchain: "1.100.1"
       - uses: Swatinem/rust-cache@v2
-
-      - name: Check formatting
-        run: cargo fmt -- --check
-
-      - name: Clippy
-        run: cargo clippy -- -D warnings
-
-      - name: Clippy (gpu feature)
-        run: cargo clippy --features gpu -- -D warnings
-
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Build
         run: cargo build
-
       - name: Test
         run: cargo test
-
       - name: Test (serde feature)
         run: cargo test --features serde
-
-      - name: Test (gpu feature, non-adapter tests only)
+      - name: Test (gpu feature)
         run: cargo test --features gpu
+      - name: Test (all features)
+        run: cargo test --all-features
+      - name: Doctests
+        run: cargo test --doc --all-features
+      - name: Bench (compile only)
+        run: cargo bench --all-features --no-run
 
-      - name: Install cargo-audit
-        if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request'
-        run: cargo install cargo-audit --locked --quiet
-
+  audit:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.100.1"
+      - uses: taiki-e/install-action@v2.91.3
+        with:
+          tool: cargo-audit
       - name: Security audit
-        if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request'
-        run: cargo audit
+        run: |
+          cargo generate-lockfile
+          cargo audit
+
+  outdated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.100.1"
+      - uses: taiki-e/install-action@v2.91.3
+        with:
+          tool: cargo-outdated
+      - name: Check outdated dependencies
+        run: cargo outdated --root-deps-only --exit-code 0

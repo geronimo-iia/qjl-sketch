@@ -1,5 +1,5 @@
 use crate::error::{QjlError, Result};
-use crate::store::config::{IndexEntry, IndexMeta, ValuesConfig, VALUE_ENTRY_MAGIC};
+use crate::store::config::{IndexEntry, IndexMeta, VALUE_ENTRY_MAGIC, ValuesConfig};
 use crate::values::CompressedValues;
 use std::fs::{self, File, OpenOptions};
 use std::io::{Seek, SeekFrom, Write};
@@ -88,10 +88,10 @@ impl ValueStore {
 
         let mut index = Vec::with_capacity(meta.entry_count as usize);
         for _ in 0..meta.entry_count {
-            if let Ok(entry) = IndexEntry::read_from(&mut idx_file) {
-                if entry.offset + entry.entry_len as u64 <= data_len {
-                    index.push(entry);
-                }
+            if let Ok(entry) = IndexEntry::read_from(&mut idx_file)
+                && entry.offset + entry.entry_len as u64 <= data_len
+            {
+                index.push(entry);
             }
         }
 

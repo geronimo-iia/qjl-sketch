@@ -1,6 +1,6 @@
-use crate::error::{validate_finite, QjlError, Result};
+use crate::error::{QjlError, Result, validate_finite};
 use crate::outliers::outlier_mask;
-use crate::sketch::{l2_norm, QJLSketch};
+use crate::sketch::{QJLSketch, l2_norm};
 
 /// Compressed key vectors — packed sign bits with outlier separation.
 #[derive(Clone, Debug)]

@@ -1,5 +1,5 @@
 use super::helpers::*;
-use qjl_sketch::sketch::{l2_norm, matvec, QJLSketch};
+use qjl_sketch::sketch::{QJLSketch, l2_norm, matvec};
 use rand::SeedableRng;
 use rand_chacha::ChaCha20Rng;
 

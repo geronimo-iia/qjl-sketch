@@ -1,14 +1,14 @@
 #![cfg(feature = "serde")]
 
-use qjl_sketch::codebook::{generate_codebook, Codebook};
-use qjl_sketch::mse_quant::{mse_quantize, MseQuantized};
+use qjl_sketch::codebook::{Codebook, generate_codebook};
+use qjl_sketch::mse_quant::{MseQuantized, mse_quantize};
 use qjl_sketch::quantize::CompressedKeys;
 use qjl_sketch::rotation::RandomRotation;
 use qjl_sketch::sketch::QJLSketch;
 use qjl_sketch::store::config::{IndexEntry, IndexMeta, KeysConfig, ValuesConfig};
 use qjl_sketch::store::key_store::{KeyExportEntry, KeyStore};
 use qjl_sketch::store::value_store::{ValueExportEntry, ValueStore};
-use qjl_sketch::values::{quantize_values, CompressedValues};
+use qjl_sketch::values::{CompressedValues, quantize_values};
 
 use rand::SeedableRng;
 use rand_chacha::ChaCha20Rng;

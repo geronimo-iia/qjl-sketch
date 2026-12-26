@@ -1,13 +1,12 @@
 [package]
 name = "qjl-sketch"
 version = "0.6.1"
-edition = "2021"
-rust-version = "1.95"
+edition = "2024"
+rust-version = "1.100"
 description = "QJL sign-based vector compression and scoring with near-optimal distortion rate"
 authors = ["Jerome Guibert <jguibert@gmail.com>"]
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/geronimo-iia/qjl-sketch"
-homepage = "https://github.com/geronimo-iia/qjl-sketch"
 documentation = "https://github.com/geronimo-iia/qjl-sketch#readme"
 readme = "README.md"
 keywords = ["quantization", "vector", "compression", "gpu", "search"]
@@ -24,13 +23,11 @@ rand = "0.10"
 rand_chacha = "0.10"
 rand_distr = "0.6"
 bytemuck = { version = "1.16", features = ["derive"] }
-rayon = "1.10"
 memmap2 = "0.9"
-blake3 = "1.5"
 serde = { version = "1", features = ["derive"], optional = true }
 wgpu = { version = "30", optional = true }
 pollster = { version = "1.0", optional = true }
-log = "0.4"
+log = { version = "0.4", optional = true }
 
 [dev-dependencies]
 tempfile = "3"
@@ -41,7 +38,7 @@ serde_json = "1"
 [features]
 default = []
 serde = ["dep:serde"]
-gpu = ["dep:wgpu", "dep:pollster"]
+gpu = ["dep:wgpu", "dep:pollster", "dep:log"]
 
 [[bench]]
 name = "score"

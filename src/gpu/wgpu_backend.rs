@@ -265,10 +265,8 @@ fn pack_bytes_to_u32(bytes: &[u8]) -> Vec<u32> {
     let padded_len = bytes.len().div_ceil(4) * 4;
     let mut padded = vec![0u8; padded_len];
     padded[..bytes.len()].copy_from_slice(bytes);
-    padded
-        .chunks_exact(4)
-        .map(|c| u32::from_le_bytes([c[0], c[1], c[2], c[3]]))
-        .collect()
+    let (chunks, _) = padded.as_chunks::<4>();
+    chunks.iter().map(|c| u32::from_le_bytes(*c)).collect()
 }
 
 fn bgl_entry(binding: u32, ty: wgpu::BufferBindingType) -> wgpu::BindGroupLayoutEntry {

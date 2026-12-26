@@ -1,4 +1,4 @@
-use criterion::{criterion_group, criterion_main, BenchmarkId, Criterion};
+use criterion::{BenchmarkId, Criterion, criterion_group, criterion_main};
 use qjl_sketch::outliers::detect_outliers;
 use qjl_sketch::sketch::QJLSketch;
 use qjl_sketch::values::quantize_values;

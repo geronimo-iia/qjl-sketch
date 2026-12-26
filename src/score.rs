@@ -1,6 +1,6 @@
-use crate::error::{validate_finite, QjlError, Result};
+use crate::error::{QjlError, Result, validate_finite};
 use crate::quantize::CompressedKeys;
-use crate::sketch::{matvec, QJLSketch};
+use crate::sketch::{QJLSketch, matvec};
 
 /// Hamming similarity between two packed sign bit arrays.
 ///

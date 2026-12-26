@@ -155,7 +155,7 @@ cargo run --example serde_roundtrip --features serde
 cargo run --example store_export_import --features serde
 ```
 
-Requires Rust 1.95+.
+Requires Rust 1.100+.
 
 ### Feature flags
 

@@ -118,11 +118,7 @@ fn compute_centroids(old: &[f64], boundaries: &[f64], dim: usize) -> Vec<f64> {
                 (x * pdf, pdf)
             });
 
-            if den.abs() < 1e-15 {
-                old[i]
-            } else {
-                num / den
-            }
+            if den.abs() < 1e-15 { old[i] } else { num / den }
         })
         .collect()
 }

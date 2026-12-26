@@ -1,4 +1,4 @@
-use crate::error::{validate_finite, QjlError, Result};
+use crate::error::{QjlError, Result, validate_finite};
 
 /// Compressed value vectors — min-max quantized and bit-packed.
 #[derive(Clone, Debug)]

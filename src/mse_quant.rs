@@ -5,7 +5,7 @@
 // the optimal rate-distortion trade-off for MSE.
 
 use crate::codebook::Codebook;
-use crate::error::{validate_finite, QjlError, Result};
+use crate::error::{QjlError, Result, validate_finite};
 use crate::rotation::RandomRotation;
 
 /// MSE-quantized vectors: per-coordinate codebook indices after rotation.

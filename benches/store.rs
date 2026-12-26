@@ -1,4 +1,4 @@
-use criterion::{criterion_group, criterion_main, Criterion};
+use criterion::{Criterion, criterion_group, criterion_main};
 use qjl_sketch::outliers::detect_outliers;
 use qjl_sketch::store::config::KeysConfig;
 use qjl_sketch::store::key_store::KeyStore;

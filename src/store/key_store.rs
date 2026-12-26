@@ -1,6 +1,6 @@
 use crate::error::{QjlError, Result};
 use crate::quantize::CompressedKeys;
-use crate::store::config::{IndexEntry, IndexMeta, KeysConfig, KEY_ENTRY_MAGIC};
+use crate::store::config::{IndexEntry, IndexMeta, KEY_ENTRY_MAGIC, KeysConfig};
 use std::fs::{self, File, OpenOptions};
 use std::io::{Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
@@ -86,10 +86,10 @@ impl KeyStore {
 
             let mut index = Vec::with_capacity(meta.entry_count as usize);
             for _ in 0..meta.entry_count {
-                if let Ok(entry) = IndexEntry::read_from(&mut idx_file) {
-                    if entry.offset + entry.entry_len as u64 <= data_len {
-                        index.push(entry);
-                    }
+                if let Ok(entry) = IndexEntry::read_from(&mut idx_file)
+                    && entry.offset + entry.entry_len as u64 <= data_len
+                {
+                    index.push(entry);
                 }
             }
 
@@ -459,15 +459,15 @@ impl KeyStore {
 
         let q_sketch = matvec(&sketch.proj_dir_quant, s, d, token);
         let mut q_outlier_sketch = vec![0.0f32; s];
-        if let Some(first_entry) = self.index.first() {
-            if let Some(entry) = self.get_entry(first_entry.entry_id) {
-                let first_keys = entry.to_compressed(dim);
-                for &idx in &first_keys.outlier_indices {
-                    let j = idx as usize;
-                    let row_start = j * s;
-                    for (p, qos) in q_outlier_sketch.iter_mut().enumerate().take(s) {
-                        *qos += token[j] * sketch.proj_dir_score[row_start + p];
-                    }
+        if let Some(first_entry) = self.index.first()
+            && let Some(entry) = self.get_entry(first_entry.entry_id)
+        {
+            let first_keys = entry.to_compressed(dim);
+            for &idx in &first_keys.outlier_indices {
+                let j = idx as usize;
+                let row_start = j * s;
+                for (p, qos) in q_outlier_sketch.iter_mut().enumerate().take(s) {
+                    *qos += token[j] * sketch.proj_dir_score[row_start + p];
                 }
             }
         }

@@ -1,0 +1,88 @@
+[env]
+RUSTDOCFLAGS = "-D warnings"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CI targets
+# ─────────────────────────────────────────────────────────────────────────────
+
+[tasks.fmt]
+command = "cargo"
+args = ["fmt", "--all", "--", "--check"]
+
+[tasks.clippy]
+command = "cargo"
+args = ["clippy", "--all-targets", "--", "-D", "warnings"]
+
+[tasks.clippy-gpu]
+command = "cargo"
+args = ["clippy", "--features", "gpu", "--all-targets", "--", "-D", "warnings"]
+
+[tasks.clippy-all]
+command = "cargo"
+args = ["clippy", "--all-features", "--all-targets", "--", "-D", "warnings"]
+
+[tasks.doc]
+command = "cargo"
+args = ["doc", "--no-deps", "--all-features"]
+
+[tasks.build]
+command = "cargo"
+args = ["build"]
+
+[tasks.build-all]
+command = "cargo"
+args = ["build", "--all-features"]
+
+[tasks.test]
+command = "cargo"
+args = ["test"]
+
+[tasks.test-serde]
+command = "cargo"
+args = ["test", "--features", "serde"]
+
+[tasks.test-gpu]
+command = "cargo"
+args = ["test", "--features", "gpu"]
+
+[tasks.test-all]
+command = "cargo"
+args = ["test", "--all-features"]
+
+[tasks.doctest]
+command = "cargo"
+args = ["test", "--doc", "--all-features"]
+
+[tasks.bench-compile]
+command = "cargo"
+args = ["bench", "--all-features", "--no-run"]
+
+[tasks.audit]
+script_runner = "@shell"
+script = '''
+cargo generate-lockfile
+cargo audit
+'''
+
+[tasks.outdated]
+command = "cargo"
+args = ["outdated", "--root-deps-only", "--exit-code", "0"]
+
+[tasks.check]
+dependencies = ["fmt", "clippy", "clippy-gpu", "clippy-all", "doc", "build", "build-all", "test", "test-serde", "test-gpu", "test-all", "doctest", "bench-compile"]
+description = "Run all CI checks"
+
+[tasks.ci]
+dependencies = ["check", "audit", "outdated"]
+description = "Full CI pipeline"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Utilities
+# ─────────────────────────────────────────────────────────────────────────────
+
+[tasks.clean]
+command = "cargo"
+args = ["clean"]
+
+[tasks.default]
+alias = "check"
